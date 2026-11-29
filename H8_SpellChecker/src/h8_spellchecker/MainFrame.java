@@ -1,87 +1,36 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package h8_spellchecker;
 
+import java.awt.EventQueue;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutionException;
-import javax.swing.SwingWorker;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
+import javax.swing.plaf.nimbus.NimbusLookAndFeel;
 
-/**
- *
- * @author Darius
- */
 public class MainFrame extends javax.swing.JFrame {
 
     private SpellChecker listChecker;
     private SpellChecker hashChecker;
     private SpellChecker treeChecker;
 
-    /**
-     * Creates new form MainFrame
-     */
     public MainFrame() {
         initComponents();
-        loadWords();
-    }
-
-    private void loadWords() {
-        checkButton.setEnabled(false);
-        new SwingWorker<Void, Void>() {
-            @Override
-            protected Void doInBackground() throws IOException {
-                listChecker = new ArrayListSpellChecker();
-                hashChecker = new HashSetSpellChecker();
-                treeChecker = new TreeSetSpellChecker();
-                return null;
-            }
-            @Override
-            protected void done() {
-                try {
-                    get();
-                    statusLabel.setText("Word list loaded. Enter text and click Check.");
-                    checkButton.setEnabled(true);
-                } catch (InterruptedException ex) {
-                    Thread.currentThread().interrupt();
-                    statusLabel.setText("Loading interrupted.");
-                } catch (ExecutionException ex) {
-                    statusLabel.setText("Could not load DE_Wortliste_UTF8.txt from the project folder.");
-                    resultsTextArea.setText(ex.getCause().toString());
-                }
-            }
-        }.execute();
-    }
-
-    private String compareDictionaries(String text) {
-        long start = System.nanoTime();
-        List<Error> listResult = listChecker.analyseText(text);
-        double listTime = (System.nanoTime() - start) / 1_000_000.0;
-
-        start = System.nanoTime();
-        List<Error> hashResult = hashChecker.analyseText(text);
-        double hashTime = (System.nanoTime() - start) / 1_000_000.0;
-
-        start = System.nanoTime();
-        List<Error> treeResult = treeChecker.analyseText(text);
-        double treeTime = (System.nanoTime() - start) / 1_000_000.0;
-
-        String times = String.format("ArrayList: %.3f ms%nHashSet: %.3f ms%nTreeSet: %.3f ms%n", listTime, hashTime, treeTime);
-        if (listResult.size() != treeResult.size() || hashResult.size() != treeResult.size()) {
-            times += "Warning: result counts differ.\n";
+        try {
+            listChecker = new ArrayListSpellChecker();
+            hashChecker = new HashSetSpellChecker();
+            treeChecker = new TreeSetSpellChecker();
+            statusLabel.setText("Word list loaded. Enter text and click Check.");
+        } catch (IOException ex) {
+            statusLabel.setText("Could not load DE_Wortliste_UTF8.txt from the project folder.");
+            errorList.setListData(new Object[]{ex.toString()});
+            checkButton.setEnabled(false);
+            arrayListButton.setEnabled(false);
+            hashsetButton.setEnabled(false);
+            treesetButton.setEnabled(false);
         }
-        return times + formatMisspellings(treeResult);
-    }
-
-    private String formatMisspellings(List<Error> mistakes) {
-        StringBuilder result = new StringBuilder();
-        result.append("Unknown occurrences: ").append(mistakes.size()).append("\n");
-        result.append("Word positions start at 0.\n\n");
-        for (Error mistake : mistakes) {
-            result.append(mistake).append("\n");
-        }
-        return result.toString();
     }
 
     /**
@@ -94,9 +43,9 @@ public class MainFrame extends javax.swing.JFrame {
     private void initComponents() {
 
         inputScrollPane = new javax.swing.JScrollPane();
-        inputTextArea = new javax.swing.JTextArea();
+        textTextPane = new javax.swing.JTextArea();
         resultsScrollPane = new javax.swing.JScrollPane();
-        resultsTextArea = new javax.swing.JTextArea();
+        errorList = new javax.swing.JList<>();
         checkButton = new javax.swing.JButton();
         statusLabel = new javax.swing.JLabel();
         arrayListButton = new javax.swing.JButton();
@@ -106,14 +55,12 @@ public class MainFrame extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("German Spell Checker");
 
-        inputTextArea.setColumns(20);
-        inputTextArea.setRows(5);
-        inputScrollPane.setViewportView(inputTextArea);
+        textTextPane.setColumns(20);
+        textTextPane.setRows(5);
+        inputScrollPane.setViewportView(textTextPane);
 
-        resultsTextArea.setEditable(false);
-        resultsTextArea.setColumns(20);
-        resultsTextArea.setRows(5);
-        resultsScrollPane.setViewportView(resultsTextArea);
+        errorList.setVisibleRowCount(5);
+        resultsScrollPane.setViewportView(errorList);
 
         checkButton.setText("Check and compare");
         checkButton.addActionListener(new java.awt.event.ActionListener() {
@@ -194,36 +141,38 @@ public class MainFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void checkButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkButtonActionPerformed
-        String text = inputTextArea.getText();
-        checkButton.setEnabled(false);
-        statusLabel.setText("Checking... ArrayList searches may take a while.");
-        new SwingWorker<String, Void>() {
-            @Override
-            protected String doInBackground() {
-                return compareDictionaries(text);
-            }
-            @Override
-            protected void done() {
-                try {
-                    resultsTextArea.setText(get());
-                    resultsTextArea.setCaretPosition(0);
-                    statusLabel.setText("Finished. Edit the input and check again.");
-                } catch (InterruptedException ex) {
-                    Thread.currentThread().interrupt();
-                    statusLabel.setText("Checking interrupted.");
-                } catch (ExecutionException ex) {
-                    statusLabel.setText("Checking failed.");
-                    resultsTextArea.setText(ex.getCause().toString());
-                } finally {
-                    checkButton.setEnabled(true);
-                }
-            }
-        }.execute();
+        String text = textTextPane.getText();
+        ArrayList<Object> result = new ArrayList<>();
+
+        long start = System.nanoTime();
+        List<Error> listErrors = listChecker.analyseText(text);
+        double milliseconds = (System.nanoTime() - start) / 1_000_000.0;
+        result.add(String.format("ArrayList: %.3f ms", milliseconds));
+
+        start = System.nanoTime();
+        List<Error> hashErrors = hashChecker.analyseText(text);
+        milliseconds = (System.nanoTime() - start) / 1_000_000.0;
+        result.add(String.format("HashSet: %.3f ms", milliseconds));
+
+        start = System.nanoTime();
+        List<Error> treeErrors = treeChecker.analyseText(text);
+        milliseconds = (System.nanoTime() - start) / 1_000_000.0;
+        result.add(String.format("TreeSet: %.3f ms", milliseconds));
+
+        if (listErrors.size() != treeErrors.size() || hashErrors.size() != treeErrors.size()) {
+            result.add("Warning: result counts differ.");
+        }
+        result.add("Unknown occurrences: " + treeErrors.size());
+        result.add("Word positions start at 0.");
+        result.addAll(treeErrors);
+        errorList.setListData(result.toArray());
+        errorList.ensureIndexIsVisible(0);
+        statusLabel.setText("Finished. Edit the input and check again.");
     }//GEN-LAST:event_checkButtonActionPerformed
 
     private void arrayListButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_arrayListButtonActionPerformed
         try {
-            spellChecker = new HashSetSpellChecker();
+            SpellChecker spellChecker = new ArrayListSpellChecker();
             errorList.setListData(spellChecker.analyseText(textTextPane.getText()).toArray());
         } catch (IOException ex) {
             Logger.getLogger(MainFrame.class.getName()).log(Level.SEVERE, null, ex);
@@ -232,70 +181,40 @@ public class MainFrame extends javax.swing.JFrame {
 
     private void hashsetButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hashsetButtonActionPerformed
         try {
-            spellchecker = new HashSetSpellChecker();
+            SpellChecker spellChecker = new HashSetSpellChecker();
             errorList.setListData(spellChecker.analyseText(textTextPane.getText()).toArray());
         } catch (IOException ex) {
-            Logger.getLogger(MainFrame.class.getName().log(Level.SEVERE, null, ex));
+            Logger.getLogger(MainFrame.class.getName()).log(Level.SEVERE, null, ex);
         }
     }//GEN-LAST:event_hashsetButtonActionPerformed
 
     private void treesetButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_treesetButtonActionPerformed
         try {
-            spellchecker = new TreeSetSpellChecker();
-            errorList.setListData(spellchecker.analyseText(textTextPane.getText()).toArray();
+            SpellChecker spellChecker = new TreeSetSpellChecker();
+            errorList.setListData(spellChecker.analyseText(textTextPane.getText()).toArray());
         } catch (IOException ex) {
-            Logger.getLogger(MainFrame.class.getName().log(Level.SEVER, null, ex));
+            Logger.getLogger(MainFrame.class.getName()).log(Level.SEVERE, null, ex);
         }
     }//GEN-LAST:event_treesetButtonActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
+    public static void main(String[] args) {
         try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(MainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(MainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(MainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(MainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            UIManager.setLookAndFeel(new NimbusLookAndFeel());
+        } catch (UnsupportedLookAndFeelException ex) {
+            Logger.getLogger(MainFrame.class.getName()).log(Level.WARNING, "Could not use Nimbus.", ex);
         }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new MainFrame().setVisible(true);
-            }
-        });
+        EventQueue.invokeLater(() -> new MainFrame().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton arrayListButton;
     private javax.swing.JButton checkButton;
+    private javax.swing.JList<Object> errorList;
     private javax.swing.JButton hashsetButton;
     private javax.swing.JScrollPane inputScrollPane;
-    private javax.swing.JTextArea inputTextArea;
     private javax.swing.JScrollPane resultsScrollPane;
-    private javax.swing.JTextArea resultsTextArea;
     private javax.swing.JLabel statusLabel;
+    private javax.swing.JTextArea textTextPane;
     private javax.swing.JButton treesetButton;
     // End of variables declaration//GEN-END:variables
 }
-
-
-
-
