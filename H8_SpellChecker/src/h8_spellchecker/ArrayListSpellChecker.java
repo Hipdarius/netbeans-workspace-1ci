@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 public class ArrayListSpellChecker extends SpellChecker {
-    private final ArrayList<String> alWords = new ArrayList<>();
+    private ArrayList<String> alWords = new ArrayList<>();
 
     public ArrayListSpellChecker() throws IOException {
         try (BufferedReader in = new BufferedReader(new FileReader("DE_Wortliste_UTF8.txt"))) {

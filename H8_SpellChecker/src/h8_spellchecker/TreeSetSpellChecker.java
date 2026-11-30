@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.TreeSet;
 
 public class TreeSetSpellChecker extends SpellChecker {
-    private final TreeSet<String> tsWords = new TreeSet<>();
+    private TreeSet<String> tsWords = new TreeSet<>();
 
     public TreeSetSpellChecker() throws IOException {
         try (BufferedReader in = new BufferedReader(new FileReader("DE_Wortliste_UTF8.txt"))) {

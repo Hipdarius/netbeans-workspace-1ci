@@ -14,7 +14,7 @@ import javax.swing.JOptionPane;
  */
 public class MainFrame extends javax.swing.JFrame {
 
-    private final DictionaryModel[] dictionaries = new DictionaryModel[Structure.values().length];
+    private DictionaryModel[] dictionaries = new DictionaryModel[3];
 
     /**
      * Creates new form MainFrame
@@ -110,8 +110,8 @@ public class MainFrame extends javax.swing.JFrame {
         }
 
         int index = structureComboBox.getSelectedIndex();
-        Structure structure = Structure.values()[index];
-        Direction direction = Direction.values()[directionComboBox.getSelectedIndex()];
+        int structure = index;
+        int direction = directionComboBox.getSelectedIndex();
 
         try {
             if (dictionaries[index] == null) {

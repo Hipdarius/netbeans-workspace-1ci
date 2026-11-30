@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 public class HashSetSpellChecker extends SpellChecker {
-    private final HashSet<String> hsWords = new HashSet<>();
+    private HashSet<String> hsWords = new HashSet<>();
 
     public HashSetSpellChecker() throws IOException {
         try (BufferedReader in = new BufferedReader(new FileReader("DE_Wortliste_UTF8.txt"))) {

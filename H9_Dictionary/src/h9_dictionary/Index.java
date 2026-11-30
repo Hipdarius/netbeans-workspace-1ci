@@ -2,9 +2,9 @@ package h9_dictionary;
 
 import java.util.List;
 
-interface Index {
+public abstract class Index {
 
-    void add(String word, String translation);
+    public abstract void add(String word, String translation);
 
-    List<String> find(String word);
+    public abstract List<String> find(String word);
 }

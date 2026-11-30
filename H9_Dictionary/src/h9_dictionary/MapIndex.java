@@ -1,17 +1,16 @@
 package h9_dictionary;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 
 // A map needs a collection as its value to retain multiple translations.
-class MapIndex implements Index {
+public class MapIndex extends Index {
 
-    private final Map<String, TreeSet<String>> entries;
+    private Map<String, TreeSet<String>> entries;
 
-    MapIndex(Map<String, TreeSet<String>> entries) {
+    public MapIndex(Map<String, TreeSet<String>> entries) {
         this.entries = entries;
     }
 
@@ -25,10 +24,13 @@ class MapIndex implements Index {
     }
 
     public List<String> find(String word) {
+        List<String> result = new ArrayList<>();
         TreeSet<String> translations = entries.get(word);
-        if (translations == null) {
-            return Collections.emptyList();
+        if (translations != null) {
+            for (String translation : translations) {
+                result.add(translation);
+            }
         }
-        return new ArrayList<>(translations);
+        return result;
     }
 }
