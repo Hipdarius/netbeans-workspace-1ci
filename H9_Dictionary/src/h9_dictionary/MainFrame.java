@@ -13,7 +13,8 @@ import javax.swing.JOptionPane;
  * @author Darius
  */
 public class MainFrame extends javax.swing.JFrame {
-    private final DictionaryModel[] dictionaries = new DictionaryModel[DictionaryModel.Structure.values().length];
+
+    private final DictionaryModel[] dictionaries = new DictionaryModel[Structure.values().length];
 
     /**
      * Creates new form MainFrame
@@ -109,8 +110,8 @@ public class MainFrame extends javax.swing.JFrame {
         }
 
         int index = structureComboBox.getSelectedIndex();
-        DictionaryModel.Structure structure = DictionaryModel.Structure.values()[index];
-        DictionaryModel.Direction direction = DictionaryModel.Direction.values()[directionComboBox.getSelectedIndex()];
+        Structure structure = Structure.values()[index];
+        Direction direction = Direction.values()[directionComboBox.getSelectedIndex()];
 
         try {
             if (dictionaries[index] == null) {

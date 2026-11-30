@@ -11,9 +11,10 @@ public class HashSetSpellChecker extends SpellChecker {
 
     public HashSetSpellChecker() throws IOException {
         try (BufferedReader in = new BufferedReader(new FileReader("DE_Wortliste_UTF8.txt"))) {
-            String line;
-            while ((line = in.readLine()) != null) {
+            String line = in.readLine();
+            while (line != null) {
                 hsWords.add(line.trim());
+                line = in.readLine();
             }
         }
     }
@@ -23,7 +24,10 @@ public class HashSetSpellChecker extends SpellChecker {
         ArrayList<Error> errors = new ArrayList<>();
         // A word starts with a letter and may contain combining marks.
         String[] words = text.split("^\\P{L}+|[^\\p{L}\\p{M}]\\P{L}*");
-        int firstWord = words.length > 0 && words[0].isEmpty() ? 1 : 0;
+        int firstWord = 0;
+        if (words.length > 0 && words[0].isEmpty()) {
+            firstWord = 1;
+        }
         for (int i = firstWord; i < words.length; i++) {
             String word = words[i];
             if (!hsWords.contains(word)) {

@@ -203,7 +203,11 @@ public class MainFrame extends javax.swing.JFrame {
         } catch (UnsupportedLookAndFeelException ex) {
             Logger.getLogger(MainFrame.class.getName()).log(Level.WARNING, "Could not use Nimbus.", ex);
         }
-        EventQueue.invokeLater(() -> new MainFrame().setVisible(true));
+        EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new MainFrame().setVisible(true);
+            }
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
