@@ -14,7 +14,7 @@ public class H11_Power {
      * @param args the command line arguments
      */
     
-    public static int power(int x, int n) {
+    public static double power(int x, int n) {
         
         if(n < 0) 
             return 1/power(x, -n);

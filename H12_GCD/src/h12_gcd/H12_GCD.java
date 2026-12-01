@@ -14,7 +14,7 @@ public class H12_GCD {
      * @param args the command line arguments
      */
     
-    public static int gcd(int x, int y) {
+    public static double gcd(int x, int y) {
         if(y<0) y=-y;
         if(x<0) x=-x;
         
