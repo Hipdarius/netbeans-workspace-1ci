@@ -57,7 +57,7 @@ public class DictionaryModel {
 
         String germanWord = words[0].trim();
         String frenchWord = words[1].trim();
-        german.add(germanWord.toLowerCase(Locale.ROOT), frenchWord);
+        german.add(germanWord, frenchWord);
         french.add(frenchWord.toLowerCase(Locale.ROOT), germanWord);
         entryCount++;
     }
@@ -66,11 +66,11 @@ public class DictionaryModel {
         if (word == null || word.isBlank()) {
             return new ArrayList<>();
         }
-        String key = word.trim().toLowerCase(Locale.ROOT);
+        String key = word.trim();
         if (direction == germanToFrench) {
             return german.find(key);
         }
-        return french.find(key);
+        return french.find(key.toLowerCase(Locale.ROOT));
     }
 
     public int getEntryCount() {

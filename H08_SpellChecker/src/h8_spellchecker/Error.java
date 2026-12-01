@@ -11,6 +11,6 @@ public class Error {
 
     @Override
     public String toString() {
-        return word + " (word index " + position + ")";
+        return word + " (character index " + position + ")";
     }
 }

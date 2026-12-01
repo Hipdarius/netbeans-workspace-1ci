@@ -163,7 +163,7 @@ public class MainFrame extends javax.swing.JFrame {
             result.add("Warning: result counts differ.");
         }
         result.add("Unknown occurrences: " + treeErrors.size());
-        result.add("Word positions start at 0.");
+        result.add("Character positions start at 0.");
         result.addAll(treeErrors);
         errorList.setListData(result.toArray());
         errorList.ensureIndexIsVisible(0);
@@ -171,30 +171,15 @@ public class MainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_checkButtonActionPerformed
 
     private void arrayListButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_arrayListButtonActionPerformed
-        try {
-            SpellChecker spellChecker = new ArrayListSpellChecker();
-            errorList.setListData(spellChecker.analyseText(textTextPane.getText()).toArray());
-        } catch (IOException ex) {
-            Logger.getLogger(MainFrame.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        errorList.setListData(listChecker.analyseText(textTextPane.getText()).toArray());
     }//GEN-LAST:event_arrayListButtonActionPerformed
 
     private void hashsetButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hashsetButtonActionPerformed
-        try {
-            SpellChecker spellChecker = new HashSetSpellChecker();
-            errorList.setListData(spellChecker.analyseText(textTextPane.getText()).toArray());
-        } catch (IOException ex) {
-            Logger.getLogger(MainFrame.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        errorList.setListData(hashChecker.analyseText(textTextPane.getText()).toArray());
     }//GEN-LAST:event_hashsetButtonActionPerformed
 
     private void treesetButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_treesetButtonActionPerformed
-        try {
-            SpellChecker spellChecker = new TreeSetSpellChecker();
-            errorList.setListData(spellChecker.analyseText(textTextPane.getText()).toArray());
-        } catch (IOException ex) {
-            Logger.getLogger(MainFrame.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        errorList.setListData(treeChecker.analyseText(textTextPane.getText()).toArray());
     }//GEN-LAST:event_treesetButtonActionPerformed
 
     public static void main(String[] args) {
