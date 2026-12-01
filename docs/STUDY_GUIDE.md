@@ -24,7 +24,7 @@ On startup, `load()` reads a JSON array. On close, `save()` writes saved entries
 
 ## 2 · Linked list: references, not array positions
 
-Read the classroom [Node](../H2_H4_MyListClass/src/Node.java) and [MyList](../H2_H4_MyListClass/src/MyList.java).
+Read the classroom [Node](../H02_H4_MyListClass/src/Node.java) and [MyList](../H02_H4_MyListClass/src/MyList.java).
 
 ```text
 root ──► [ A | next ] ──► [ B | next ] ──► [ C | null ]
@@ -48,7 +48,7 @@ In the classroom list, `remove(2)` removes index 2 and `removeValue(2)` removes 
 
 ## 3 · Extend the list without losing the chain
 
-Continue with the H3 methods in the same [classroom MyList](../H2_H4_MyListClass/src/MyList.java).
+Continue with the H3 methods in the same [classroom MyList](../H02_H4_MyListClass/src/MyList.java).
 
 `count(value)` traverses the list and increments a counter for equal values. `isEmpty()` checks root against null. `verifySort()` compares neighboring values and stops on the first descending pair; empty and single-element lists are sorted.
 
@@ -69,7 +69,7 @@ For the integer list, `toJson()` produces a number array such as `[10, -2]`. `to
 
 ## 4 · Faster operations require stronger invariants
 
-The H4 improvements are in the same [classroom MyList](../H2_H4_MyListClass/src/MyList.java); compare its cached fields with the separate X4 reference.
+The H4 improvements are in the same [classroom MyList](../H02_H4_MyListClass/src/MyList.java); compare its cached fields with the separate X4 reference.
 
 H4 caches `last` and `size`. After **every** change:
 
@@ -96,7 +96,7 @@ Other improvements: generics for compile-time type checks; an iterator to avoid 
 
 ## 5 · Word statistics: count first, sort second
 
-Study the [classroom H5](../H5_WordStatsClass/) first. Its core uses loops, arrays, HashMap, ArrayList and a small StatsEntry class.
+Study the [classroom H5](../H05_WordStatsClass/) first. Its core uses loops, arrays, HashMap, ArrayList and a small StatsEntry class.
 
 - `StatsEntry`: one word and its count, initially 1.
 - `WordsStats`: key = word, value = StatsEntry. Increment an existing entry or create one.

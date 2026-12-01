@@ -1,6 +1,6 @@
 # H6 Vectors: use and study
 
-Open the H6_Vectors folder from your checkout of this repository in NetBeans.
+Open the H06_Vectors folder from your checkout of this repository in NetBeans.
 When several copies are open, check the project folder and branch before editing.
 
 ## Controls

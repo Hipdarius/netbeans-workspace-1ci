@@ -1,7 +1,7 @@
 param([switch]$AllProjects)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$projects = @('H2_H4_MyListClass', 'H5_WordStatsClass', 'H6_Vectors', 'H7_PerformanceTests')
+$projects = @('H02_H4_MyListClass', 'H05_WordStatsClass', 'H06_Vectors', 'H07_PerformanceTests')
 if ($AllProjects) {
     $projects = @(Get-ChildItem $root -Directory | Where-Object {
         Test-Path (Join-Path $_.FullName 'src')

@@ -12,10 +12,10 @@ Science de la programmation · 2026/27 · Java & NetBeans
 
 | Project | What to revise |
 | :--- | :--- |
-| [H2–H4 MyList](H2_H4_MyListClass/) | Integer nodes, traversal, insertion, removal, selection sort, reverse and a cached tail |
-| [H5 Words Stats](H5_WordStatsClass/) | HashMap and ArrayList counting, nested-loop sort and NetBeans events |
-| [H6 Vectors](H6_Vectors/STUDY.md) | Shapes, mouse events, drawing order and persistence |
-| [H7 Performance Tests](H7_PerformanceTests/) | Arrays, collections and linear searches |
+| [H2–H4 MyList](H02_H4_MyListClass/) | Integer nodes, traversal, insertion, removal, selection sort, reverse and a cached tail |
+| [H5 Words Stats](H05_WordStatsClass/) | HashMap and ArrayList counting, nested-loop sort and NetBeans events |
+| [H6 Vectors](H06_Vectors/STUDY.md) | Shapes, mouse events, drawing order and persistence |
+| [H7 Performance Tests](H07_PerformanceTests/) | Arrays, collections and linear searches |
 
 ## Timed mock exams
 
