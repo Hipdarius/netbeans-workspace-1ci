@@ -16,6 +16,29 @@ Science de la programmation · 2026/27 · Java & NetBeans
 | [H5 Words Stats](H05_WordStatsClass/) | HashMap and ArrayList counting, nested-loop sort and NetBeans events |
 | [H6 Vectors](H06_Vectors/STUDY.md) | Shapes, mouse events, drawing order and persistence |
 | [H7 Performance Tests](H07_PerformanceTests/) | Arrays, collections and linear searches |
+| [H8 Spell Checker](H08_SpellChecker/) | German spell checking with ArrayList, HashSet and TreeSet, word positions and timing comparisons |
+| [H9 Dictionary](H09_Dictionary/) | German–French translation with HashMap, TreeMap and TreeSet, multiple translations and capitalization |
+| [H11 Power](H11_Power/) | Recursive powers with zero, positive and negative exponents |
+| [H12 GCD](H12_GCD/) | Euclid's recursive greatest common divisor algorithm |
+| [H14 Sierpinski Triangle](H14_SierpinskiTriangle/) | Recursive graphics, Polygon and fillPolygon, random colors and triangle counts |
+
+### Recursion exercises
+
+H11 and H12 print their example results in NetBeans Output. H14 opens a Swing
+window: use the depth slider (0–15) with the mouse or keyboard to redraw the
+Sierpinski triangle. Each recursive call creates three smaller triangles; at
+depth 0, `Polygon` defines the three corners and `fillPolygon` fills the shape.
+Each filled triangle gets a random RGB color using a shared `random(min, max)`
+method based on `Math.random()`.
+
+The panel displays the selected depth, a recursively calculated triangle count
+and a count incremented whenever a triangle is filled. At depth `n`, both counts
+are `3^n` (1, 3, 9, 27, …). Drawing follows the selected depth even when triangles
+become smaller than a pixel; depth 15 makes 14,348,907 triangle fills per repaint.
+
+Original class material is organized under [ClassDocuments](ClassDocuments/),
+including [course notes](ClassDocuments/Course/), [exercises](ClassDocuments/Exercises/)
+and [exam material](ClassDocuments/Exam/).
 
 ## Timed mock exams
 
@@ -39,8 +62,8 @@ and leave the source tabs closed until you finish modelling.
 
 1. Use a JDK; **JDK 23** matches the existing classroom projects and the checked environment.
 2. In NetBeans, choose **File → Open Project** and select a project folder from the table.
-3. Choose **Run Project (F6)**. H2–H6 open windows. H7 and the supplementary linked-list examples print in Output.
-4. Read the project's README and the [study guide](docs/STUDY_GUIDE.md) alongside its source.
+3. Choose **Run Project (F6)**. H2–H6, H8, H9 and H14 open windows. H7, H11, H12 and the supplementary linked-list examples print in Output.
+4. Read the project's README where available and the [study guide](docs/STUDY_GUIDE.md) alongside its source.
 
 Each project is independent. Projects that use Gson bundle the JAR and its license in `lib/`.
 The classroom MyList project targets Java 23. The X4–X7 references use Java 11-compatible source. Runnable JARs using Gson need their accompanying `dist/lib/` folder.
@@ -60,8 +83,17 @@ From the repository root in PowerShell:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-study.ps1
 ```
 
-Add `-AllProjects` to compile the other projects and run their available regression tests too.
+The default checks cover H2–H4, H5, H6 and H7. To compile every source project,
+including H8, H9, H11, H12 and H14, and run all available regression tests:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-study.ps1 -AllProjects
+```
+
 The script exits with an error when compilation or a test fails. It does not open GUI windows.
+The [study guide](docs/STUDY_GUIDE.md) and [coverage report](docs/REVIEW.md) contain
+revision notes and earlier verification evidence; the classroom table above also
+includes the more recent exercises.
 
 ## Extra practice and AI-supported references
 
