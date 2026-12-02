@@ -37,6 +37,7 @@ public class MainFrame extends javax.swing.JFrame {
         slider.setMaximum(10);
         slider.setPaintLabels(true);
         slider.setPaintTicks(true);
+        slider.setSnapToTicks(true);
         slider.setValue(0);
         slider.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {

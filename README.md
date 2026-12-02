@@ -26,18 +26,19 @@ Science de la programmation · 2026/27 · Java & NetBeans
 ### Recursion exercises
 
 H11 and H12 print their example results in NetBeans Output. H14 opens a Swing
-window: use the depth slider (0–15) with the mouse or keyboard to redraw the
+window: use the depth slider (0–10) with the mouse or keyboard to redraw the
 Sierpinski triangle. The drawing starts with one large blue triangle. Each
 recursive call finds the three side midpoints, adds the white middle triangle
 to an `ArrayList<Polygon>` and repeats in the top, left and right corners.
 At depth 0, recursion returns an empty list. `Graphics2D.fillPolygon` paints
 the large blue triangle once, then paints the stored white triangles over it.
+The slider snaps to integer ticks so each position selects a recursion depth.
 
 The panel displays the selected depth, a recursively calculated triangle count
 and a blue triangle count that increases by two for each white cutout.
 At depth `n`, both counts
 are `3^n` (1, 3, 9, 27, …). Drawing follows the selected depth even when triangles
-become smaller than a pixel; depth 15 stores 7,174,453 white triangles.
+become smaller than a pixel; depth 10 stores 29,524 white triangles.
 
 H14 also includes [TriangleAlternative.java](H14_SierpinskiTriangle/src/h14_SierpinskiTriangle/TriangleAlternative.java),
 based on Maurice's approach. It recursively draws the three corner triangles
