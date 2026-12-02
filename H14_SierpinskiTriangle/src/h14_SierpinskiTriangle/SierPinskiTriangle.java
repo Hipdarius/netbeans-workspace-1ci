@@ -5,8 +5,10 @@
 package h14_SierpinskiTriangle;
 
 import java.awt.Color;
-import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.Polygon;
+import java.awt.Point;
+import java.util.ArrayList;
 
 /**
  *
@@ -16,39 +18,53 @@ public class SierPinskiTriangle {
 
     private int drawnTriangles;
     private int calculatedTriangles;
+    private ArrayList<Polygon> whiteTriangles = new ArrayList<>();
 
-    public void draw(Graphics g, int depth, double x, double y, double size) {
-        drawnTriangles = 0;
-        calculatedTriangles = countTriangles(depth);
-        drawTriangle(g, depth, x, y, size);
-    }
-
-    private void drawTriangle(Graphics g, int depth, double x, double y, double size) {
+    public void draw(Graphics2D g2, int depth, double x, double y, double size) {
         double height = size * Math.sqrt(3) / 2;
-        if (depth == 0) {
-            Polygon triangle = new Polygon();
-            
-            triangle.addPoint((int) Math.round(x), (int) Math.round(y + height));
-            triangle.addPoint((int) Math.round(x + size / 2), (int) Math.round(y));
-            triangle.addPoint((int) Math.round(x + size), (int) Math.round(y + height));
-            
-            int red = random(0, 255);
-            int green = random(0, 255);
-            int blue = random(0, 255);
-            
-            g.setColor(new Color(red, green, blue));
-            g.fillPolygon(triangle);
-            
-            drawnTriangles++;
-        } else {
-            drawTriangle(g, depth - 1, x + size / 4, y, size / 2);
-            drawTriangle(g, depth - 1, x, y + height / 2, size / 2);
-            drawTriangle(g, depth - 1, x + size / 2, y + height / 2, size / 2);
+
+        Point top = new Point((int) Math.round(x + size / 2), (int) Math.round(y));
+        Point left = new Point((int) Math.round(x), (int) Math.round(y + height));
+        Point right = new Point((int) Math.round(x + size), (int) Math.round(y + height));
+
+        Polygon outer = new Polygon();
+        outer.addPoint(top.x, top.y);
+        outer.addPoint(left.x, left.y);
+        outer.addPoint(right.x, right.y);
+        g2.setColor(Color.BLUE);
+        g2.fillPolygon(outer);
+
+        calculatedTriangles = countTriangles(depth);
+        drawnTriangles = 1;
+        whiteTriangles = createWhiteTriangles(depth, top, left, right);
+
+        g2.setColor(Color.WHITE);
+        for (int i = 0; i < whiteTriangles.size(); i++) {
+            Polygon inner = whiteTriangles.get(i);
+            g2.fillPolygon(inner);
+            // One blue triangle becomes three, so the count increases by two.
+            drawnTriangles = drawnTriangles + 2;
         }
     }
 
-    private int random(int min, int max) {
-        return (int) (Math.random() * (max - min + 1)) + min;
+    private ArrayList<Polygon> createWhiteTriangles(int depth, Point top, Point left, Point right) {
+        ArrayList<Polygon> result = new ArrayList<>();
+        if (depth != 0) {
+            Point leftMiddle = new Point((top.x + left.x) / 2, (top.y + left.y) / 2);
+            Point rightMiddle = new Point((top.x + right.x) / 2, (top.y + right.y) / 2);
+            Point bottomMiddle = new Point((left.x + right.x) / 2, (left.y + right.y) / 2);
+
+            Polygon inner = new Polygon();
+            inner.addPoint(leftMiddle.x, leftMiddle.y);
+            inner.addPoint(rightMiddle.x, rightMiddle.y);
+            inner.addPoint(bottomMiddle.x, bottomMiddle.y);
+            result.add(inner);
+
+            result.addAll(createWhiteTriangles(depth - 1, top, leftMiddle, rightMiddle));
+            result.addAll(createWhiteTriangles(depth - 1, leftMiddle, left, bottomMiddle));
+            result.addAll(createWhiteTriangles(depth - 1, rightMiddle, bottomMiddle, right));
+        }
+        return result;
     }
 
     public int getCalculatedTriangles() {

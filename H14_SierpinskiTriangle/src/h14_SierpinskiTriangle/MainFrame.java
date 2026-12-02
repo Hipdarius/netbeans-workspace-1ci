@@ -34,23 +34,13 @@ public class MainFrame extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         slider.setMajorTickSpacing(1);
-        slider.setMaximum(15);
+        slider.setMaximum(10);
         slider.setPaintLabels(true);
         slider.setPaintTicks(true);
         slider.setValue(0);
-        slider.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
-            public void mouseDragged(java.awt.event.MouseEvent evt) {
-                sliderMouseDragged(evt);
-            }
-        });
-        slider.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                sliderMouseReleased(evt);
-            }
-        });
-        slider.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                sliderKeyReleased(evt);
+        slider.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                sliderStateChanged(evt);
             }
         });
 
@@ -93,17 +83,9 @@ public class MainFrame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void sliderMouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sliderMouseDragged
+    private void sliderStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_sliderStateChanged
         drawPanel1.setDepth(slider.getValue());
-    }//GEN-LAST:event_sliderMouseDragged
-
-    private void sliderMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_sliderMouseReleased
-        drawPanel1.setDepth(slider.getValue());
-    }//GEN-LAST:event_sliderMouseReleased
-
-    private void sliderKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_sliderKeyReleased
-        drawPanel1.setDepth(slider.getValue());
-    }//GEN-LAST:event_sliderKeyReleased
+    }//GEN-LAST:event_sliderStateChanged
 
     /**
      * @param args the command line arguments
@@ -115,7 +97,9 @@ public class MainFrame extends javax.swing.JFrame {
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
         try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+            javax.swing.UIManager.LookAndFeelInfo[] lookAndFeels = javax.swing.UIManager.getInstalledLookAndFeels();
+            for (int i = 0; i < lookAndFeels.length; i++) {
+                javax.swing.UIManager.LookAndFeelInfo info = lookAndFeels[i];
                 if ("Nimbus".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;

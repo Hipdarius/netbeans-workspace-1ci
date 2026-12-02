@@ -6,6 +6,7 @@ package h14_SierpinskiTriangle;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 
 /**
  *
@@ -31,20 +32,20 @@ public class DrawPanel extends javax.swing.JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D) g;
         
-        g.setColor(Color.WHITE);
-        g.fillRect(0, 0, getWidth(), getHeight());
+        g2.setColor(Color.WHITE);
+        g2.fillRect(0, 0, getWidth(), getHeight());
         
         double size = Math.min(getWidth() - 20, (getHeight() - 95) * 2 / Math.sqrt(3));
         double x = (getWidth() - size) / 2;
         
-        g.setColor(Color.GREEN);
-        triangle.draw(g, depth, x, 85, size);
+        triangle.draw(g2, depth, x, 85, size);
         
-        g.setColor(Color.BLACK);
-        g.drawString("Depth: " + depth, 10, 25);
-        g.drawString("Number of triangles (calculated): " + triangle.getCalculatedTriangles(), 10, 45);
-        g.drawString("Number of triangles (check count): " + triangle.getDrawnTriangles(), 10, 62);
+        g2.setColor(Color.BLACK);
+        g2.drawString("Depth: " + depth, 10, 25);
+        g2.drawString("Number of triangles (calculated): " + triangle.getCalculatedTriangles(), 10, 45);
+        g2.drawString("Number of triangles (check count): " + triangle.getDrawnTriangles(), 10, 62);
     }
 
     /**

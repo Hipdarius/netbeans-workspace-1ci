@@ -20,21 +20,23 @@ Science de la programmation · 2026/27 · Java & NetBeans
 | [H9 Dictionary](H09_Dictionary/) | German–French translation with HashMap, TreeMap and TreeSet, multiple translations and capitalization |
 | [H11 Power](H11_Power/) | Recursive powers with zero, positive and negative exponents |
 | [H12 GCD](H12_GCD/) | Euclid's recursive greatest common divisor algorithm |
-| [H14 Sierpinski Triangle](H14_SierpinskiTriangle/) | Recursive graphics, Polygon and fillPolygon, random colors and triangle counts |
+| [H14 Sierpinski Triangle](H14_SierpinskiTriangle/) | Recursive graphics, side midpoints, ArrayList of white Polygons and triangle counts |
 
 ### Recursion exercises
 
 H11 and H12 print their example results in NetBeans Output. H14 opens a Swing
 window: use the depth slider (0–15) with the mouse or keyboard to redraw the
-Sierpinski triangle. Each recursive call creates three smaller triangles; at
-depth 0, `Polygon` defines the three corners and `fillPolygon` fills the shape.
-Each filled triangle gets a random RGB color using a shared `random(min, max)`
-method based on `Math.random()`.
+Sierpinski triangle. The drawing starts with one large blue triangle. Each
+recursive call finds the three side midpoints, adds the white middle triangle
+to an `ArrayList<Polygon>` and repeats in the top, left and right corners.
+At depth 0, recursion returns an empty list. `Graphics2D.fillPolygon` paints
+the large blue triangle once, then paints the stored white triangles over it.
 
 The panel displays the selected depth, a recursively calculated triangle count
-and a count incremented whenever a triangle is filled. At depth `n`, both counts
+and a blue triangle count that increases by two for each white cutout.
+At depth `n`, both counts
 are `3^n` (1, 3, 9, 27, …). Drawing follows the selected depth even when triangles
-become smaller than a pixel; depth 15 makes 14,348,907 triangle fills per repaint.
+become smaller than a pixel; depth 15 stores 7,174,453 white triangles.
 
 Original class material is organized under [ClassDocuments](ClassDocuments/),
 including [course notes](ClassDocuments/Course/), [exercises](ClassDocuments/Exercises/)
