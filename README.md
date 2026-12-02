@@ -39,6 +39,12 @@ At depth `n`, both counts
 are `3^n` (1, 3, 9, 27, …). Drawing follows the selected depth even when triangles
 become smaller than a pixel; depth 15 stores 7,174,453 white triangles.
 
+H14 also includes [TriangleAlternative.java](H14_SierpinskiTriangle/src/h14_SierpinskiTriangle/TriangleAlternative.java),
+based on Maurice's approach. It recursively draws the three corner triangles
+using midpoint coordinates and fills them blue at depth 0, leaving the middle
+empty. It uses coordinate arrays instead of a polygon list and is kept as an
+unused reference; `DrawPanel` still uses `SierPinskiTriangle`.
+
 H15 draws the Koch curve in a Swing window with a depth slider. Each recursive
 step divides a segment into thirds and replaces the middle third with the two
 sides of an equilateral triangle. Four recursive calls repeat this process;
