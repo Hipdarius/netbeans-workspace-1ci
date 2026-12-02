@@ -21,6 +21,7 @@ Science de la programmation · 2026/27 · Java & NetBeans
 | [H11 Power](H11_Power/) | Recursive powers with zero, positive and negative exponents |
 | [H12 GCD](H12_GCD/) | Euclid's recursive greatest common divisor algorithm |
 | [H14 Sierpinski Triangle](H14_SierpinskiTriangle/) | Recursive graphics, side midpoints, ArrayList of white Polygons and triangle counts |
+| [H15 Koch Curve](H15_Koch/) | Recursive line drawing, division into thirds, equilateral triangle peaks and Graphics2D |
 
 ### Recursion exercises
 
@@ -37,6 +38,13 @@ and a blue triangle count that increases by two for each white cutout.
 At depth `n`, both counts
 are `3^n` (1, 3, 9, 27, …). Drawing follows the selected depth even when triangles
 become smaller than a pixel; depth 15 stores 7,174,453 white triangles.
+
+H15 draws the Koch curve in a Swing window with a depth slider. Each recursive
+step divides a segment into thirds and replaces the middle third with the two
+sides of an equilateral triangle. Four recursive calls repeat this process;
+at depth 0, `Graphics2D` draws a `Line2D.Double`. Depth 1 produces four segments,
+depth 2 produces sixteen, and depth `n` produces `4^n` segments. The slider's
+`stateChanged` handler updates the drawing, with depth 1 selected initially.
 
 Original class material is organized under [ClassDocuments](ClassDocuments/),
 including [course notes](ClassDocuments/Course/), [exercises](ClassDocuments/Exercises/)
@@ -64,7 +72,7 @@ and leave the source tabs closed until you finish modelling.
 
 1. Use a JDK; **JDK 23** matches the existing classroom projects and the checked environment.
 2. In NetBeans, choose **File → Open Project** and select a project folder from the table.
-3. Choose **Run Project (F6)**. H2–H6, H8, H9 and H14 open windows. H7, H11, H12 and the supplementary linked-list examples print in Output.
+3. Choose **Run Project (F6)**. H2–H6, H8, H9, H14 and H15 open windows. H7, H11, H12 and the supplementary linked-list examples print in Output.
 4. Read the project's README where available and the [study guide](docs/STUDY_GUIDE.md) alongside its source.
 
 Each project is independent. Projects that use Gson bundle the JAR and its license in `lib/`.
@@ -86,7 +94,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-study.ps1
 ```
 
 The default checks cover H2–H4, H5, H6 and H7. To compile every source project,
-including H8, H9, H11, H12 and H14, and run all available regression tests:
+including H8, H9, H11, H12, H14 and H15, and run all available regression tests:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-study.ps1 -AllProjects
