@@ -3,7 +3,7 @@ package h14_SierpinskiTriangle;
 import java.awt.Color;
 import java.awt.Graphics;
 
-// Alternative based on Maurice's approach. Not used by DrawPanel.
+// Easier alternative based on Maurice's approach. Currently not used by DrawPanel.
 public class TriangleAlternative {
 
     public void draw(Graphics g, int aX, int aY, int bX, int bY,

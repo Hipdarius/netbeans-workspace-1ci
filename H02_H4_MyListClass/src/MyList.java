@@ -252,4 +252,32 @@ public class MyList {
         }
         return xml + "</list>";
     }
+
+    //binary search linked list
+    // Requires ascending order. Returns the first matching index, or -1 if absent.
+    public int binarySearch(int data) {
+        int low = 0;
+        int high = size;
+        Node first = root;
+
+        while (low < high) {
+            int mid = low + (high - low) / 2;
+            Node middle = first;
+            for (int i = low; i < mid; i++) {
+                middle = middle.getNext();
+            }
+
+            if (middle.getData() < data) {
+                low = mid + 1;
+                first = middle.getNext();
+            } else {
+                high = mid;
+            }
+        }
+
+        if (first != null && first.getData() == data) {
+            return low;
+        }
+        return -1;
+    }
 }
