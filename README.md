@@ -22,6 +22,7 @@ Science de la programmation · 2026/27 · Java & NetBeans
 | [H12 GCD](H12_GCD/) | Euclid's recursive greatest common divisor algorithm |
 | [H14 Sierpinski Triangle](H14_SierpinskiTriangle/) | Recursive graphics, side midpoints, ArrayList of white Polygons and triangle counts |
 | [H15 Koch Curve](H15_Koch/) | Recursive line drawing, division into thirds, equilateral triangle peaks and Graphics2D |
+| [H19 File Search](H19_FileSearch/) | File name matching, directory traversal, optional recursion and NetBeans button events |
 
 ### Recursion exercises
 
@@ -53,6 +54,16 @@ at depth 0, `Graphics2D` draws a `Line2D.Double`. Depth 1 produces four segments
 depth 2 produces sixteen, and depth `n` produces `4^n` segments. The slider's
 `stateChanged` handler updates the drawing, with depth 1 selected initially.
 
+H19 searches file names for the text entered in its second box. Type a directory
+in the first box or choose one with **Browse**, select **Recursive search** to
+include subdirectories, then click **Search** or press Enter in the search box.
+Matching is case-sensitive, and the results box displays full file paths.
+`FileSearch` uses `File.listFiles()` and recursive calls to visit subdirectories.
+`MainFrame` contains the NetBeans `actionPerformed` handlers and the default
+NetBeans main method. Open its **Design** tab to edit the controls and layout.
+Both input fields grow horizontally, and the results area grows in both directions
+when the window is resized.
+
 Original class material is organized under [ClassDocuments](ClassDocuments/),
 including [course notes](ClassDocuments/Course/), [exercises](ClassDocuments/Exercises/)
 and [exam material](ClassDocuments/Exam/).
@@ -79,7 +90,7 @@ and leave the source tabs closed until you finish modelling.
 
 1. Use a JDK; **JDK 23** matches the existing classroom projects and the checked environment.
 2. In NetBeans, choose **File → Open Project** and select a project folder from the table.
-3. Choose **Run Project (F6)**. H2–H6, H8, H9, H14 and H15 open windows. H7, H11, H12 and the supplementary linked-list examples print in Output.
+3. Choose **Run Project (F6)**. H2–H6, H8, H9, H14, H15 and H19 open windows. H7, H11, H12 and the supplementary linked-list examples print in Output.
 4. Read the project's README where available and the [study guide](docs/STUDY_GUIDE.md) alongside its source.
 
 Each project is independent. Projects that use Gson bundle the JAR and its license in `lib/`.
@@ -101,7 +112,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-study.ps1
 ```
 
 The default checks cover H2–H4, H5, H6 and H7. To compile every source project,
-including H8, H9, H11, H12, H14 and H15, and run all available regression tests:
+including H8, H9, H11, H12, H14, H15 and H19, and run all available regression tests:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-study.ps1 -AllProjects
