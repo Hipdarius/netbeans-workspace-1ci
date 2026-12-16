@@ -126,20 +126,8 @@ public class MainFrame extends javax.swing.JFrame {
         String text = searchTextBox.getText();
         boolean recursive = recursiveCheckBox.isSelected();
 
-        /* Teacher's alternative using a JList named resultList:
-
-        // Processing
         ArrayList<File> matchingFiles = FileUtils.getFilesInFolderRecursive(directory, text, recursive);
 
-        // Output
-        resultList.setListData(matchingFiles.toArray(new File[0]));
-
-        */
-
-        // Get matching files using the classroom version.
-        ArrayList<File> matchingFiles = FileUtils.getFilesInFolder(directory, text, recursive);
-
-        // Display one file path per line.
         resultTextBox.setText("");
 
         for (File file : matchingFiles) {
@@ -152,6 +140,16 @@ public class MainFrame extends javax.swing.JFrame {
 
         resultTextBox.setCaretPosition(0);
     }//GEN-LAST:event_searchButtonActionPerformed
+
+    /* Teacher's alternative for a JList named resultList:
+
+    // Processing
+    ArrayList<File> matchingFiles = FileUtils.getFilesInFolderRecursive(directory, text, recursive);
+
+    // Output
+    resultList.setListData(matchingFiles.toArray());
+
+    */
 
     private void searchTextBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchTextBoxActionPerformed
         searchButton.doClick();
