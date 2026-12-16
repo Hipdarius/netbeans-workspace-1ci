@@ -58,7 +58,13 @@ H19 searches file names for the text entered in its second box. Type a directory
 in the first box or choose one with **Browse**, select **Recursive search** to
 include subdirectories, then click **Search** or press Enter in the search box.
 Matching is case-sensitive, and the results box displays full file paths.
-`FileSearch` uses `File.listFiles()` and recursive calls to visit subdirectories.
+An empty search text matches all files in the selected search scope.
+`MainFrame` uses the classroom `FileUtils.getFilesInFolder` method, which keeps
+an `ArrayList<File>` of items to check and returns an `ArrayList<File>` of matches.
+The same class includes `getFilesInFolderRecursive`, a second classroom version
+that calls itself for subdirectories and combines the returned lists with `addAll`.
+The original `FileSearch` is kept in the `h19_filesearch.alternative` package
+as a reference. It uses recursive calls and returns formatted text.
 `MainFrame` contains the NetBeans `actionPerformed` handlers and the default
 NetBeans main method. Open its **Design** tab to edit the controls and layout.
 Both input fields grow horizontally, and the results area grows in both directions

@@ -5,6 +5,7 @@
 package h19_filesearch;
 
 import java.io.File;
+import java.util.ArrayList;
 import javax.swing.JFileChooser;
 
 /**
@@ -12,7 +13,6 @@ import javax.swing.JFileChooser;
  * @author Darius
  */
 public class MainFrame extends javax.swing.JFrame {
-    private final FileSearch fileSearch = new FileSearch();
 
     /**
      * Creates new form MainFrame
@@ -125,7 +125,21 @@ public class MainFrame extends javax.swing.JFrame {
         File directory = new File(directoryTextBox.getText().trim());
         String text = searchTextBox.getText();
         boolean recursive = recursiveCheckBox.isSelected();
-        resultTextBox.setText(fileSearch.search(directory, text, recursive));
+
+        // Get matching files using the classroom version.
+        ArrayList<File> matchingFiles = FileUtils.getFilesInFolder(directory, text, recursive);
+
+        // Display one file path per line.
+        resultTextBox.setText("");
+
+        for (File file : matchingFiles) {
+            resultTextBox.append(file.getAbsolutePath() + "\n");
+        }
+
+        if (matchingFiles.isEmpty()) {
+            resultTextBox.setText("No matching files.");
+        }
+
         resultTextBox.setCaretPosition(0);
     }//GEN-LAST:event_searchButtonActionPerformed
 
