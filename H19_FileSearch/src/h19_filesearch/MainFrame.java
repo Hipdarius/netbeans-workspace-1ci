@@ -126,6 +126,16 @@ public class MainFrame extends javax.swing.JFrame {
         String text = searchTextBox.getText();
         boolean recursive = recursiveCheckBox.isSelected();
 
+        /* Teacher's alternative using a JList named resultList:
+
+        // Processing
+        ArrayList<File> matchingFiles = FileUtils.getFilesInFolderRecursive(directory, text, recursive);
+
+        // Output
+        resultList.setListData(matchingFiles.toArray(new File[0]));
+
+        */
+
         // Get matching files using the classroom version.
         ArrayList<File> matchingFiles = FileUtils.getFilesInFolder(directory, text, recursive);
 
